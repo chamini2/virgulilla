@@ -15,7 +15,7 @@ function _tide_item_pr
             set -U _tide_pr_refresh (random)" &
         disown
     end
-    # Cache holds the PR URL; print "(#N)" as an OSC 8 hyperlink (cmd+click in iTerm2)
+    # Cache holds the PR URL; print an underlined "#N" as an OSC 8 hyperlink (cmd+click in iTerm2)
     read -l url <$cache && string match -qr '/pull/(?<number>\d+)$' -- $url &&
-        _tide_print_item pr \e]8\;\;$url\e\\"(#$number)"\e]8\;\;\e\\
+        _tide_print_item pr \e]8\;\;$url\e\\\e\[4m"#$number"\e\[24m\e]8\;\;\e\\
 end
