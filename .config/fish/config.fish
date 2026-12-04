@@ -14,4 +14,4 @@ end
 source ~/.orbstack/shell/init.fish 2>/dev/null || :
 
 # Added by Antigravity
-fish_add_path /Users/matteo/.antigravity/antigravity/bin
+fish_add_path $HOME/.antigravity/antigravity/bin
