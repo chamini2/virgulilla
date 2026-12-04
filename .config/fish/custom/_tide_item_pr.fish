@@ -9,11 +9,13 @@ function _tide_item_pr
         touch $cache
         set -l c (string escape -- $cache)
         fish -c "
-            set -l new (gh pr view --json number --jq .number 2>/dev/null)
+            set -l new (gh pr view --json url --jq .url 2>/dev/null)
             test \"\$new\" = \"\$(cat $c)\" && exit
             echo \$new >$c.\$fish_pid && mv -f $c.\$fish_pid $c
             set -U _tide_pr_refresh (random)" &
         disown
     end
-    read -l number <$cache && test -n "$number" && _tide_print_item pr "(#$number)"
+    # Cache holds the PR URL; print "(#N)" as an OSC 8 hyperlink (cmd+click in iTerm2)
+    read -l url <$cache && string match -qr '/pull/(?<number>\d+)$' -- $url &&
+        _tide_print_item pr \e]8\;\;$url\e\\"(#$number)"\e]8\;\;\e\\
 end
