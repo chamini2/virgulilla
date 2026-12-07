@@ -73,6 +73,9 @@
     # List contributors with number of commits
     contributors = shortlog --summary --numbered
 
+    # Create worktree <base>/<repo>/<name> on new branch <name>; base = arg 2, worktree.basedir, or ~/.worktrees
+    wt = "!f() { [ -n \"$1\" ] || { echo \"usage: git wt <name> [base-dir]\" >&2; return 1; }; base=\"${2:-$(git config --type=path --get worktree.basedir || echo ~/.worktrees)}\"; common=\"$(git rev-parse --path-format=absolute --git-common-dir)\" || return 1; repo=\"$(basename \"${common%/.git}\")\"; repo=\"${repo%.git}\"; dir=\"$base/$repo/$1\"; git worktree add -b \"$1\" \"$dir\" && echo \"worktree: $(cd \"$dir\" && pwd)\"; }; f"
+
 [apply]
     # Detect whitespace errors when applying a patch
     whitespace = fix
